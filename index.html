@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Pony Wood Online</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg"></canvas>
+
+  <!-- Регистрация по нику -->
+  <section class="screen" id="scr-register">
+    <div class="logo">Pony<span>Wood</span><small>online</small></div>
+    <form class="board pink" id="form-register" autocomplete="off">
+      <h2>Добро пожаловать!</h2>
+      <p>Придумай ник для своей пони.<br>Пароль и почта не нужны.</p>
+      <input id="reg-nick" maxlength="16" placeholder="Твой ник" required>
+      <div class="err" id="reg-err"></div>
+      <button class="plank wide" type="submit">Начать</button>
+    </form>
+  </section>
+
+  <!-- Главное меню -->
+  <section class="screen" id="scr-menu">
+    <div class="logo">Pony<span>Wood</span><small>online</small></div>
+    <div class="signpost">
+      <div class="post"></div>
+      <button class="plank" data-go="practice">Практика</button>
+      <button class="plank left" data-go="online">Онлайн</button>
+      <button class="plank" data-go="howto">Как играть</button>
+      <button class="plank left" data-go="profile">Профиль</button>
+      <button class="plank" data-go="settings">Настройки</button>
+    </div>
+    <div class="hello">Привет, <b id="menu-nick"></b>!</div>
+    <div class="credits">по мотивам Pony Wood (2010) · фанатский ремейк</div>
+  </section>
+
+  <!-- Практика -->
+  <section class="screen" id="scr-practice">
+    <div class="board pink">
+      <h2>Практика</h2>
+      <p>Тренируйся против пони-ботов. Работает без интернета.</p>
+      <div class="row"><label>Соперники</label>
+        <div class="seg" id="pr-bots"><button data-v="1" class="on">1</button><button data-v="2">2</button><button data-v="3">3</button></div></div>
+      <div class="row"><label>Сложность</label>
+        <div class="seg" id="pr-level"><button data-v="0">Лёгкий</button><button data-v="1" class="on">Средний</button><button data-v="2">Сложный</button></div></div>
+      <div class="btns"><button class="plank" id="pr-start">Играть</button><button class="plank left" data-go="menu">Назад</button></div>
+    </div>
+  </section>
+
+  <!-- Онлайн -->
+  <section class="screen" id="scr-online">
+    <div class="board pink">
+      <h2>Онлайн</h2>
+      <div class="row"><label>Сервер</label><input id="on-url" spellcheck="false"></div>
+      <div class="btns">
+        <button class="plank" id="on-quick">Быстрая игра</button>
+        <button class="plank left" id="on-create">Создать комнату</button>
+      </div>
+      <div class="row"><label>Код комнаты</label><input id="on-code" maxlength="4" placeholder="ABCD" class="code"><button class="plank small" id="on-join">Войти</button></div>
+      <div class="status" id="on-status"></div>
+      <div class="btns"><button class="plank left" data-go="menu">Назад</button></div>
+    </div>
+  </section>
+
+  <!-- Лобби комнаты -->
+  <section class="screen" id="scr-lobby">
+    <div class="board pink">
+      <h2>Комната <span class="roomcode" id="lb-code">----</span></h2>
+      <p class="hint">Передай код друзьям. Игра начнётся, когда все (минимум 2) нажмут «Готов».</p>
+      <div class="slots" id="lb-slots"></div>
+      <div class="status" id="lb-status"></div>
+      <div class="btns"><button class="plank" id="lb-ready">Готов</button><button class="plank left" id="lb-leave">Выйти</button></div>
+    </div>
+  </section>
+
+  <!-- Как играть -->
+  <section class="screen" id="scr-howto">
+    <div class="board pink scroll">
+      <h2>Как играть</h2>
+      <p><b>Цель:</b> остаться последней пони в саду. Ставь звёздочки-бомбы, взрывай клумбы, собирай бонусы и лови соперников радужным взрывом.</p>
+      <ul>
+        <li><b>Движение:</b> стрелки или WASD. Короткое нажатие — ровно одна клетка. Держишь клавишу — пони идёт клетка за клеткой, пока не отпустишь или не упрётся. Две клавиши сразу — главная та, что нажата последней.</li>
+        <li><b>Бомба:</b> Пробел (в практике ещё и Enter) — звёздочка цвета твоей пони. Взрыв через 2,4 с, радуга бьёт крестом.</li>
+        <li><b>Пинок</b> (звёздочка с подковой): подбери его — и шагай в звёздочку: она покатится, пока не упрётся в дерево, клумбу, бонус, другую бомбу или пони. Закатилась в огонь — взрывается сразу.</li>
+        <li><b>Чат (онлайн):</b> в лобби, в игре и на экране итогов. <b>Enter</b> — написать, Enter — отправить, <b>Esc</b> — закрыть. Клавиши <b>1–8</b> или кнопка 😊 — смайлик над своей пони.</li>
+        <li>Деревья неразрушимы. Клумбы с цветами разрушаются, под ними бывают бонусы.</li>
+        <li>Через бомбы ходить нельзя, но со своей клетки уйти можно. Пони проходят сквозь друг друга.</li>
+        <li>Взрыв задевает другие бомбы — цепная реакция! Бонус на дорожке взрыв уничтожает.</li>
+        <li>Раунд длится 3 минуты. Если несколько пони живы — ничья. <b>Esc</b> — пауза в практике.</li>
+      </ul>
+      <div class="legend" id="legend"></div>
+      <div class="btns"><button class="plank left" data-go="menu">Назад</button></div>
+    </div>
+  </section>
+
+  <!-- Профиль -->
+  <section class="screen" id="scr-profile">
+    <div class="board pink">
+      <h2>Профиль</h2>
+      <div class="row"><label>Ник</label><input id="pf-nick" maxlength="16"><button class="plank small" id="pf-save">Сохранить</button></div>
+      <div class="err" id="pf-err"></div>
+      <table class="stats" id="pf-stats"></table>
+      <div class="btns"><button class="plank" id="pf-reset">Сбросить статистику</button><button class="plank left" data-go="menu">Назад</button></div>
+    </div>
+  </section>
+
+  <!-- Настройки -->
+  <section class="screen" id="scr-settings">
+    <div class="board pink">
+      <h2>Настройки</h2>
+      <div class="row"><label>Звуки</label><input type="range" id="st-sfx" min="0" max="100"></div>
+      <div class="row"><label>Музыка</label><input type="range" id="st-music" min="0" max="100"></div>
+      <div class="row"><label>Управление</label>
+        <div class="seg" id="st-scheme"><button data-v="both">Стрелки + WASD</button><button data-v="arrows">Стрелки</button><button data-v="wasd">WASD</button></div></div>
+      <div class="row"><label>Сетка клеток</label><div class="seg" id="st-grid"><button data-v="0">Выкл</button><button data-v="1">Вкл</button></div></div>
+      <div class="row"><label>Сенсорные кнопки</label><div class="seg" id="st-touch"><button data-v="auto">Авто</button><button data-v="on">Вкл</button><button data-v="off">Выкл</button></div></div>
+      <div class="btns"><button class="plank left" data-go="menu">Назад</button></div>
+    </div>
+  </section>
+
+  <!-- Игра -->
+  <section class="screen" id="scr-game">
+    <canvas id="game"></canvas>
+    <button class="plank surrender" id="g-surrender">Сдаться</button>
+    <button class="soundbtn" id="g-sound" title="Звук"></button>
+    <div class="ping" id="g-ping"></div>
+    <div class="netwarn" id="g-netwarn"></div>
+    <div class="dpad" id="dpad">
+      <button data-a="up">▲</button><button data-a="left">◀</button><button data-a="bomb" class="b">●</button><button data-a="right">▶</button><button data-a="down">▼</button>
+    </div>
+    <div class="overlay" id="g-pause"><div class="board pink"><h2>Пауза</h2><p>Окно потеряло фокус — игра на паузе.</p><button class="plank" id="g-resume">Продолжить</button></div></div>
+    <div class="overlay" id="g-confirm"><div class="board pink"><h2>Сдаться?</h2><div class="btns"><button class="plank" id="g-yes">Да</button><button class="plank left" id="g-no">Нет</button></div></div></div>
+  </section>
+
+  <!-- Итоги -->
+  <section class="screen" id="scr-result">
+    <div class="woodboard" id="rs-board"></div>
+    <div class="dialog">
+      <div class="dlg-star"></div>
+      <h1 id="rs-title">Победа!</h1>
+      <div class="sub" id="rs-sub">Вы выиграли игру.</div>
+      <div class="opp">Соперник:<br><b id="rs-opp"></b></div>
+      <div class="ask" id="rs-ask">Хотите сыграть ещё раз?</div>
+      <button class="plank arrow" id="rs-again">Играть снова</button>
+    </div>
+    <div class="signpost small">
+      <div class="post"></div>
+      <button class="plank" id="rs-other">Найти другого соперника</button>
+      <button class="plank" id="rs-menu">Главное меню</button>
+      <button class="plank" id="rs-howto">Как играть</button>
+    </div>
+  </section>
+
+  <!-- Чат комнаты: лобби, игра, итоги -->
+  <div class="chat" id="chat" hidden>
+    <div class="chat-head">Чат комнаты</div>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chat-quick" id="chat-quick"></div>
+    <form class="chat-bar" id="chat-form" autocomplete="off">
+      <button type="button" class="chat-smile" id="chat-smile" title="Смайлики">😊</button>
+      <input id="chat-input" maxlength="140" placeholder="Сообщение… (Enter)" enterkeyhint="send" spellcheck="false">
+      <button type="submit" class="chat-send" id="chat-send" title="Отправить" aria-label="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.6 21.5 12 3.4 3.4 3.4 10.2 15 12 3.4 13.8z" fill="currentColor"/></svg></button>
+    </form>
+    <div class="chat-picker" id="chat-picker" hidden>
+      <div class="cp-title">Над пони <small>клавиши 1–8</small></div>
+      <div class="cp-row" id="cp-quick"></div>
+      <div class="cp-title">В сообщение</div>
+      <div class="cp-grid" id="cp-all"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/input.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/art.js"></script>
+<script src="js/pony.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/net.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
